@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Malla Curricular Comercio Internacional y Aduanero</title>
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f0f4f8;
+        color: #03396c;
+        margin: 0;
+        padding: 0;
+    }
+    header {
+        text-align: center;
+        padding: 20px;
+        background-color: #005b96;
+        color: #fff;
+        font-size: 1.5em;
+    }
+    .malla {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 20px;
+    }
+    .ciclo {
+        flex: 0 0 250px;
+        margin-right: 15px;
+        background-color: #e1f0ff;
+        border-radius: 8px;
+        padding: 10px;
+        box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+    }
+    .ciclo h3 {
+        text-align: center;
+        border-bottom: 1px solid #03396c;
+        padding-bottom: 5px;
+    }
+    .materia {
+        padding: 8px;
+        margin: 5px 0;
+        border-radius: 5px;
+        cursor: pointer;
+        background-color: #b3d9ff;
+        position: relative;
+        transition: 0.3s;
+    }
+    .materia.aprobada {
+        background-color: #33cc33;
+        color: #fff;
+        text-decoration: line-through;
+    }
+    .materia.bloqueada {
+        background-color: #99ccff;
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+    .materia.bloqueada:hover::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        left: 105%;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: #03396c;
+        color: #fff;
+        padding: 5px 10px;
+        border-radius: 4px;
+        white-space: nowrap;
+        z-index: 10;
+        font-size: 0.9em;
+    }
+</style>
+</head>
+<body>
+<header>Para mi mejor amiga 💖 - Malla Curricular de Comercio Internacional y Aduanero</header>
+
+<div class="malla" id="malla"></div>
+
+<script>
+const mallaData = [
+  {
+    ciclo: "1° Tetramestre",
+    materias: [
+      {name: "Administración I"},
+      {name: "Contabilidad Financiera I"},
+      {name: "Matemáticas"},
+      {name: "Régimenes Aduaneros"},
+      {name: "Inventarios y Almacén"},
+      {name: "Fundamentos de Comercio Intl."},
+      {name: "Introducción al Derecho"}
+    ]
+  },
+  {
+    ciclo: "2° Tetramestre",
+    materias: [
+      {name: "Administración II", prereq: ["Administración I"]},
+      {name: "Contabilidad Financiera II", prereq: ["Contabilidad Financiera I"]},
+      {name: "Inglés Básico"},
+      {name: "Abastecimiento y Distribución"},
+      {name: "Derecho Civil", prereq: ["Introducción al Derecho"]},
+      {name: "Clasificación Arancelaria", prereq: ["Régimenes Aduaneros"]},
+      {name: "Geografía Económica"},
+      {name: "Microeconomía"}
+    ]
+  },
+  {
+    ciclo: "3° Tetramestre",
+    materias: [
+      {name: "Inglés Conversacional", prereq: ["Inglés Básico"]},
+      {name: "Contabilidad Intermedia", prereq: ["Contabilidad Financiera II"]},
+      {name: "Derecho Mercantil", prereq: ["Derecho Civil"]},
+      {name: "Macroeconomía", prereq: ["Microeconomía"]},
+      {name: "Matemáticas Aplicadas al Comercio", prereq: ["Matemáticas"]},
+      {name: "Pedimentos", prereq: ["Régimenes Aduaneros"]},
+      {name: "Ventas y Comercio Intl. y Aduanero"}
+    ]
+  },
+  {
+    ciclo: "4° Tetramestre",
+    materias: [
+      {name: "Inglés Intermedio", prereq: ["Inglés Conversacional"]},
+      {name: "Herramientas Computacionales I"},
+      {name: "Contabilidad de Costos", prereq: ["Contabilidad Intermedia"]},
+      {name: "Derecho Constitucional y Administrativo", prereq: ["Derecho Mercantil"]},
+      {name: "Derecho Fiscal", prereq: ["Derecho Mercantil"]},
+      {name: "Despacho Aduanero", prereq: ["Pedimentos"]},
+      {name: "Estructura de Comercio Intl."},
+      {name: "Mercadotecnia"}
+    ]
+  },
+  {
+    ciclo: "5° Tetramestre",
+    materias: [
+      {name: "Inglés Intermedio Conversacional", prereq: ["Inglés Intermedio"]},
+      {name: "Herramientas Computacionales II", prereq: ["Herramientas Computacionales I"]},
+      {name: "Derecho Aduanero", prereq: ["Derecho Fiscal"]},
+      {name: "Derecho Internacional Público"},
+      {name: "Investigación de Operaciones"},
+      {name: "Metodología de la Investigación"},
+      {name: "Presupuestos Empresariales del Comercio Exterior"},
+      {name: "Empaque, Envase y Embalaje"}
+    ]
+  },
+  {
+    ciclo: "6° Tetramestre",
+    materias: [
+      {name: "Inglés Avanzado", prereq: ["Inglés Intermedio Conversacional"]},
+      {name: "Seminario de Investigación I", prereq: ["Metodología de la Investigación"]},
+      {name: "Evaluación de Riesgos en el Comercio Exterior"},
+      {name: "Derecho Internacional Privado"},
+      {name: "Finanzas Corporativas del Comercio Exterior"},
+      {name: "Legislación Arancelaria", prereq: ["Clasificación Arancelaria"]},
+      {name: "Logística Internacional"},
+      {name: "Mercadotecnia Intl. y Negociación", prereq: ["Mercadotecnia"]}
+    ]
+  },
+  {
+    ciclo: "7° Tetramestre",
+    materias: [
+      {name: "Francés I"},
+      {name: "Seminario de Investigación II", prereq: ["Seminario de Investigación I"]},
+      {name: "Administración y Operación Aduanera Internacional"},
+      {name: "Estrategias de Comercialización Internacional"},
+      {name: "Contratos y Arbitraje Internacional"},
+      {name: "Formulación y Evaluación de Proyectos de Comercialización Intl."},
+      {name: "Investigación de Maercados Intl."},
+      {name: "Legislación de Marcas y Patentes"}
+    ]
+  },
+  {
+    ciclo: "8° Tetramestre",
+    materias: [
+      {name: "Francés II", prereq: ["Francés I"]},
+      {name: "Desarrollo de Emprendedores"},
+      {name: "Financiamiento del Comercio Intl."},
+      {name: "Habilidades Directivas y de Consultoría"},
+      {name: "Instrumentos de Fomento y Promoción al Comercio Exterior"},
+      {name: "Organismos Económicos Intl."},
+      {name: "Régimen Jurídico de Inv. Extranjera"},
+      {name: "Tópicos de Com. Intl. y Aduanero"}
+    ]
+  },
+  {
+    ciclo: "9° Tetramestre",
+    materias: [
+      {name: "Calidad Total"},
+      {name: "Comportamiento Organizacional"},
+      {name: "Técnicas de Negociación y Manejo de Conflictos"},
+      {name: "Contabilidad de Empresas No Lucrativas"},
+      {name: "Indicadores de Gestión Logística"},
+      {name: "Manejo de Cargas y Materiales"},
+      {name: "Gestión de la Administración Pública"},
+      {name: "Gestión Empresarial"}
+    ]
+  }
+];
+
+function loadProgress() {
+  const saved = localStorage.getItem('mallaProgress');
+  return saved ? JSON.parse(saved) : {};
+}
+
+function saveProgress(progress) {
+  localStorage.setItem('mallaProgress', JSON.stringify(progress));
+}
+
+function renderMalla() {
+  const container = document.getElementById('malla');
+  container.innerHTML = '';
+  const progress = loadProgress();
+
+  const materiasAprobadas = new Set(Object.keys(progress).filter(k => progress[k]));
+
+  mallaData.forEach(ciclo => {
+    const col = document.createElement('div');
+    col.className = 'ciclo';
+    const title = document.createElement('h3');
+    title.textContent = ciclo.ciclo;
+    col.appendChild(title);
+
+    ciclo.materias.forEach(materia => {
+      const div = document.createElement('div');
+      div.className = 'materia';
+      div.textContent = materia.name;
+
+      // Check prereqs
+      let bloqueada = false;
+      if (materia.prereq) {
+        const faltan = materia.prereq.filter(p => !materiasAprobadas.has(p));
+        if (faltan.length > 0) {
+          bloqueada = true;
+          div.classList.add('bloqueada');
+          div.setAttribute('data-tooltip', 'Faltan: ' + faltan.join(', '));
+        }
+      }
+
+      // Check if approved
+      if (progress[materia.name]) div.classList.add('aprobada');
+
+      div.addEventListener('click', () => {
+        if (!bloqueada) {
+          progress[materia.name] = !progress[materia.name];
+          saveProgress(progress);
+          renderMalla();
+        }
+      });
+
+      col.appendChild(div);
+    });
+
+    container.appendChild(col);
+  });
+}
+
+renderMalla();
+</script>
+</body>
+</html>
